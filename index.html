@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우방공인중개사사무소 · 임선희</title>
+<style>
+  /*
+    Three possible physical forms for this page:
+    1. A neighborhood real estate office storefront awning in warm terracotta red and cream.
+    2. An embossed cotton-linen business card with deep crimson ink and brushed brass trim.
+    3. A dark walnut desk blotter with cream paper and gold-stamped lettering.
+    Chosen: #2 — Embossed warm ivory/linen business card with deep crimson-terracotta accent
+    (echoing the original red-banner Woobang card in a refined, modern way) and dark slate-charcoal ink.
+    Ground: warm ivory (#F7F4EE) in light mode, deep warm charcoal (#151311) in dark mode.
+  */
+
+  :root {
+    --bg: #F7F4EE;
+    --card: #FFFFFF;
+    --card-soft: #FBF9F5;
+    --ink: #1C1917;
+    --muted: #57534E;
+    --line: #E7E1D8;
+    --accent: #B93829;
+    --accent-dark: #962A1E;
+    --accent-soft: #FDF1EF;
+    --kakao: #FEE500;
+    --kakao-ink: #191919;
+    --blue: #1D4ED8;
+    --blue-soft: #EFF6FF;
+    --teal: #0F766E;
+    --teal-soft: #F0FDFA;
+    --shadow: 0 12px 32px rgba(28, 25, 23, 0.08), 0 2px 6px rgba(28, 25, 23, 0.04);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151311;
+      --card: #1F1C19;
+      --card-soft: #26221E;
+      --ink: #F5F2EC;
+      --muted: #B6AFA6;
+      --line: #342E28;
+      --accent: #E05A47;
+      --accent-dark: #C94635;
+      --accent-soft: rgba(224, 90, 71, 0.16);
+      --blue: #93C5FD;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --teal: #5EEAD4;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+
+  body {
+    min-height: 100dvh;
+    padding: 18px 16px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Main Business Card */
+  .biz-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .card-banner {
+    background: linear-gradient(135deg, #B93829 0%, #8E2318 100%);
+    color: #FFFFFF;
+    padding: 20px 22px 18px;
+  }
+
+  .office-name {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: #FFFFFF;
+  }
+
+  .reg-no {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+  }
+
+  .card-body {
+    padding: 20px 22px 20px;
+  }
+
+  .person-block {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .role {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 4px;
+  }
+
+  .name {
+    margin: 0;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .phone-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    min-height: 44px;
+  }
+
+  .phone-main svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--card-soft);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.12s ease, background-color 0.15s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    grid-column: span 2;
+  }
+
+  .btn-primary:active {
+    background: var(--accent-dark);
+  }
+
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Sections */
+  .section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .section-title svg {
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+  }
+
+  .date-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* Market Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .tab-btn {
+    min-height: 44px;
+    padding: 8px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card-soft);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .apt-panel {
+    display: none;
+  }
+
+  .apt-panel.active {
+    display: block;
+  }
+
+  .apt-meta {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--card-soft);
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+
+  .apt-name {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .apt-desc {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .trade-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .size-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: var(--card);
+  }
+
+  .size-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+
+  .trade-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0;
+    border-top: 1px dashed var(--line);
+    font-size: 14px;
+  }
+
+  .trade-row:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tag-sale {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .tag-jeonse {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  .tag-wolse {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .trade-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .trade-price {
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .trade-date {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .source-note {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Info List */
+  .info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--card-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    min-height: 52px;
+  }
+
+  .info-left {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .info-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .info-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    word-break: keep-all;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .mini-btn {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Map */
+  .address-text {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .address-sub {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .map-frame {
+    width: 100%;
+    height: 220px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    display: block;
+    background: var(--card-soft);
+  }
+
+  .map-actions {
+    margin-top: 12px;
+  }
+
+  .map-actions .btn {
+    width: 100%;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 4px;
+  }
+
+  .view {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .view.active {
+    display: flex;
+  }
+
+  .back-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: var(--shadow);
+  }
+
+  .back-btn:active {
+    transform: scale(0.98);
+  }
+
+  .back-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (min-width: 720px) {
+    body {
+      padding-top: 32px;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- 앞면 (명함) -->
+  <div class="view active" id="view-front">
+  <section class="biz-card" aria-label="명함">
+    <div class="card-banner">
+      <h1 class="office-name">우방공인중개사사무소</h1>
+      <p class="reg-no">등록번호 가 36080001-1911</p>
+    </div>
+
+    <div class="card-body">
+      <div class="person-block">
+        <p class="role">대표 / 공인중개사</p>
+        <h2 class="name">임 선 희</h2>
+        <a class="phone-main" href="tel:01089238328">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+          010-8923-8328
+        </a>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="toMarketBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
+          눌러서 오늘의 시세 보기
+        </button>
+        <a class="btn" href="tel:01089238328">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+          휴대폰 전화
+        </a>
+        <a class="btn" href="tel:0314744447">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+          사무실 전화
+        </a>
+        <button type="button" class="btn" id="saveVcfBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
+          연락처 저장
+        </button>
+        <a class="btn" href="#location">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+          찾아오는 길
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="사무실 연락처">
+    <div class="section-head">
+      <h3 class="section-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg>
+        사무실 연락처
+      </h3>
+    </div>
+    <div class="info-list">
+      <div class="info-item">
+        <div class="info-left">
+          <div class="info-label">사무실 전화 (TEL)</div>
+          <div class="info-value">(031) 474-4447</div>
+        </div>
+        <a class="mini-btn" href="tel:0314744447">전화걸기</a>
+      </div>
+
+      <div class="info-item">
+        <div class="info-left">
+          <div class="info-label">카카오톡 ID (길게 눌러 복사)</div>
+          <div class="info-value">woobang1</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="location" aria-label="오시는 길">
+    <div class="section-head">
+      <h3 class="section-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+        오시는 길
+      </h3>
+    </div>
+    <p class="address-text">
+      경기도 안양시 만안구 석천로 197번길 32
+      <span class="address-sub">(석수동 274-5, 우방APT정문앞)</span>
+    </p>
+
+    <iframe
+      class="map-frame"
+      title="우방공인중개사사무소 위치"
+      src="https://maps.google.com/maps?q=37.414677,126.909580&z=16&output=embed"
+      loading="lazy">
+    </iframe>
+
+    <div class="map-actions">
+      <a class="btn" href="https://maps.google.com/?q=37.414677,126.909580">지도 앱으로 크게 보기</a>
+    </div>
+  </section>
+
+  <p class="footer-note">우방공인중개사사무소 · 대표 임선희</p>
+  </div>
+
+  <!-- 뒷면 (오늘의 시세) -->
+  <div class="view" id="view-back">
+    <div class="back-bar">
+      <button type="button" class="back-btn" id="toFrontBtn">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-left"></use></svg>
+        명함 앞면으로
+      </button>
+      <span class="date-badge">2026.12.18 기준</span>
+    </div>
+
+  <section class="section" id="market" aria-label="오늘의 실거래 시세">
+    <div class="section-head">
+      <h3 class="section-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
+        오늘의 석수동 실거래 시세
+      </h3>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="단지 선택">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="woobang">우방유쉘</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hyundai">현대아파트</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="murim">무림아파트</button>
+    </div>
+
+    <!-- 1. 우방유쉘 -->
+    <div class="apt-panel active" id="panel-woobang" role="tabpanel">
+      <div class="apt-meta">
+        <h4 class="apt-name">관악역 우방유쉘</h4>
+        <p class="apt-desc">석수동 278-1 · 2008년 준공 · 96세대 · 1호선 관악역</p>
+      </div>
+      <div class="trade-group">
+        <div class="size-box">
+          <p class="size-title">전용 115㎡ (약 46평형)</p>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">7억 5,500만</span>
+              <span class="trade-date">26.11.06 · 3층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">7억 7,000만</span>
+              <span class="trade-date">26.01.21 · 5층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-jeonse">전세</span>
+            <div class="trade-info">
+              <span class="trade-price">5억</span>
+              <span class="trade-date">26.04.20 · 8층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-jeonse">전세</span>
+            <div class="trade-info">
+              <span class="trade-price">4억 5,000만</span>
+              <span class="trade-date">26.02.07 · 6층</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 현대아파트 -->
+    <div class="apt-panel" id="panel-hyundai" role="tabpanel">
+      <div class="apt-meta">
+        <h4 class="apt-name">석수 현대아파트</h4>
+        <p class="apt-desc">석수동 275-1 · 1999년 준공 · 1,088세대 · 1호선 관악역</p>
+      </div>
+      <div class="trade-group">
+        <div class="size-box">
+          <p class="size-title">전용 60㎡ (18평형)</p>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">6억 7,500만</span>
+              <span class="trade-date">26.11.28 · 14층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">6억 4,000만</span>
+              <span class="trade-date">26.11.13 · 12층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-jeonse">전세</span>
+            <div class="trade-info">
+              <span class="trade-price">3억 3,600만</span>
+              <span class="trade-date">26.12.12 · 15층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-jeonse">전세</span>
+            <div class="trade-info">
+              <span class="trade-price">3억 4,000만</span>
+              <span class="trade-date">26.12.07 · 7층</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="size-box">
+          <p class="size-title">전용 84.87㎡ (26평형)</p>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">7억 500만</span>
+              <span class="trade-date">26.10.24 · 19층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">7억 5,000만</span>
+              <span class="trade-date">26.10.23 · 9층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-jeonse">전세</span>
+            <div class="trade-info">
+              <span class="trade-price">4억 7,000만</span>
+              <span class="trade-date">26.12.05 · 10층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-wolse">월세</span>
+            <div class="trade-info">
+              <span class="trade-price">1억 6,600만 / 75만</span>
+              <span class="trade-date">26.12.08 · 1층</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="size-box">
+          <p class="size-title">전용 114.93㎡ (35평형)</p>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">7억 7,000만</span>
+              <span class="trade-date">26.11.07 · 18층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">8억</span>
+              <span class="trade-date">26.09.23 · 19층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-jeonse">전세</span>
+            <div class="trade-info">
+              <span class="trade-price">4억</span>
+              <span class="trade-date">26.11.10 · 11층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-wolse">월세</span>
+            <div class="trade-info">
+              <span class="trade-price">1억 / 138만</span>
+              <span class="trade-date">26.12.12 · 15층</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 무림아파트 -->
+    <div class="apt-panel" id="panel-murim" role="tabpanel">
+      <div class="apt-meta">
+        <h4 class="apt-name">석수 무림아파트</h4>
+        <p class="apt-desc">석수동 275-2 · 1983년 준공 · 204세대 · 1호선 관악역</p>
+      </div>
+      <div class="trade-group">
+        <div class="size-box">
+          <p class="size-title">전용 47.73㎡ (14평형)</p>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">3억 4,000만</span>
+              <span class="trade-date">26.05.16 · 4층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">3억 2,400만</span>
+              <span class="trade-date">26.04.18 · 5층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-jeonse">전세</span>
+            <div class="trade-info">
+              <span class="trade-price">1억 8,000만</span>
+              <span class="trade-date">26.11.13 · 5층</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="size-box">
+          <p class="size-title">전용 56.19㎡ (17평형)</p>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">4억 500만</span>
+              <span class="trade-date">26.10.15 · 4층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">3억 9,500만</span>
+              <span class="trade-date">26.10.02 · 4층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-jeonse">전세</span>
+            <div class="trade-info">
+              <span class="trade-price">2억 1,000만</span>
+              <span class="trade-date">26.11.18 · 1층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-wolse">월세</span>
+            <div class="trade-info">
+              <span class="trade-price">5,000만 / 80만</span>
+              <span class="trade-date">26.11.02 · 6층</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="size-box">
+          <p class="size-title">전용 71.94㎡ (22평형)</p>
+          <div class="trade-row">
+            <span class="tag tag-sale">매매</span>
+            <div class="trade-info">
+              <span class="trade-price">최근 매매 거래 없음</span>
+              <span class="trade-date">24개월 내</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-jeonse">전세</span>
+            <div class="trade-info">
+              <span class="trade-price">2억 7,500만</span>
+              <span class="trade-date">26.05.23 · 2층</span>
+            </div>
+          </div>
+          <div class="trade-row">
+            <span class="tag tag-wolse">월세</span>
+            <div class="trade-info">
+              <span class="trade-price">5,000만 / 80만</span>
+              <span class="trade-date">26.06.08 · 1층</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="source-note">
+      국토교통부 실거래가 공개 자료 기준(해제 건 제외). 동·층·향·수리 상태에 따라 실제 시세와 차이가 있을 수 있으며, 최신 매물 상담은 우방공인중개사사무소로 문의해 주세요.
+    </p>
+  </section>
+
+  <a class="btn btn-primary" href="tel:01089238328">
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+    임선희 대표에게 시세·매물 문의하기
+  </a>
+
+  <p class="footer-note">우방공인중개사사무소 · 대표 임선희</p>
+  </div>
+
+</main>
+
+<script>
+  var frontView = document.getElementById('view-front');
+  var backView = document.getElementById('view-back');
+
+  document.getElementById('toMarketBtn').addEventListener('click', function () {
+    frontView.classList.remove('active');
+    backView.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('toFrontBtn').addEventListener('click', function () {
+    backView.classList.remove('active');
+    frontView.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-btn').forEach(function (b) {
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+      document.querySelectorAll('.apt-panel').forEach(function (p) {
+        p.classList.toggle('active', p.id === 'panel-' + target);
+      });
+    });
+  });
+
+  document.getElementById('saveVcfBtn').addEventListener('click', function () {
+    var vcf = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'FN:임선희 (우방공인중개사사무소)',
+      'N:임;선희;;;',
+      'ORG:우방공인중개사사무소',
+      'TITLE:대표 / 공인중개사',
+      'TEL;TYPE=CELL:010-8923-8328',
+      'TEL;TYPE=WORK:031-474-4447',
+      'ADR;TYPE=WORK:;;경기도 안양시 만안구 석천로 197번길 32 (석수동 274-5, 우방APT정문앞);안양시 만안구;경기도;;KR',
+      'NOTE:등록번호 가 36080001-1911 / 카카오톡 ID: woobang1',
+      'END:VCARD'
+    ].join('\r\n');
+
+    var blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '임선희_우방공인중개사사무소.vcf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  });
+</script>
+</body>
+</html>
