@@ -555,10 +555,12 @@
 
   .tile-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 10px;
     margin-top: 12px;
   }
+  .tile-grid .tile-btn { grid-column: span 2; }
+  .tile-grid .tile-btn.wide { grid-column: span 3; }
 
   .tile-btn {
     display: flex;
@@ -661,19 +663,15 @@
       <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
       <span>사무실 전화</span>
     </a>
-    <button type="button" class="tile-btn" id="copyKakaoBtn">
-      <svg class="glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg>
-      <span>카톡 ID 복사</span>
-    </button>
     <a class="tile-btn" href="#location">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
       <span>찾아오는 길</span>
     </a>
-    <button type="button" class="tile-btn" id="saveVcfBtn">
+    <button type="button" class="tile-btn wide" id="saveVcfBtn">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
       <span>연락처 저장</span>
     </button>
-    <button type="button" class="tile-btn" id="shareCardBtn">
+    <button type="button" class="tile-btn wide" id="shareCardBtn">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>
       <span>명함 보내기</span>
     </button>
