@@ -1083,10 +1083,10 @@
   <div class="share-modal">
     <h4>우방공인중개사사무소 명함 보내기</h4>
     <p>아래 주소를 복사하거나 문자로 바로 보내실 수 있어요.</p>
-    <div class="share-url-box">https://woobang-card.github.io/?v=9</div>
+    <div class="share-url-box">https://woobang-card.github.io/?v=10</div>
     <div class="share-modal-actions">
       <button type="button" class="btn btn-primary" id="modalCopyBtn" style="border-radius: 12px;">명함 주소 복사하기</button>
-      <a class="btn" href="sms:?body=%EC%9A%B0%EB%B0%A9%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C%20%EC%9E%84%EC%84%A0%ED%9D%AC%20%EB%8C%80%ED%91%9C%EC%A4%91%EA%B0%9C%EC%82%AC%20%EB%AA%85%ED%95%A8%EC%9E%85%EB%8B%88%EB%8B%A4.%0Ahttps://woobang-card.github.io/?v=9" style="border-radius: 12px;">문자로 명함 보내기</a>
+      <a class="btn" href="sms:?body=%EC%9A%B0%EB%B0%A9%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C%20%EC%9E%84%EC%84%A0%ED%9D%AC%20%EB%8C%80%ED%91%9C%EC%A4%91%EA%B0%9C%EC%82%AC%20%EB%AA%85%ED%95%A8%EC%9E%85%EB%8B%88%EB%8B%A4.%0Ahttps://woobang-card.github.io/?v=10" style="border-radius: 12px;">문자로 명함 보내기</a>
       <button type="button" class="btn" id="modalNativeShareBtn" style="border-radius: 12px;">카톡·다른 앱으로 공유하기</button>
       <button type="button" class="btn" id="modalCloseBtn" style="border-radius: 12px;">닫기</button>
     </div>
@@ -1206,7 +1206,7 @@
       if (e.target === shareModal) shareModal.classList.remove('open');
     });
     document.getElementById('modalCopyBtn').addEventListener('click', function () {
-      copyTextFallback('https://woobang-card.github.io/?v=9', '명함 주소가 복사되었어요!');
+      copyTextFallback('https://woobang-card.github.io/?v=10', '명함 주소가 복사되었어요!');
     });
     var nativeBtn = document.getElementById('modalNativeShareBtn');
     if (!navigator.share) {
@@ -1216,7 +1216,7 @@
         navigator.share({
           title: '우방공인중개사사무소',
           text: '대표중개사 임선희 · 010-8923-8328',
-          url: 'https://woobang-card.github.io/?v=9'
+          url: 'https://woobang-card.github.io/?v=10'
         }).catch(function () {});
       });
     }
