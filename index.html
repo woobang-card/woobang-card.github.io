@@ -585,6 +585,30 @@
   .tile-btn:active { transform: scale(0.97); }
   .tile-btn svg { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
 
+
+  .toast-msg {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(28, 25, 23, 0.92);
+    color: #FFFFFF;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  }
+  .toast-msg.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
 </style>
 </head>
 <body>
@@ -1058,6 +1082,72 @@
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   });
+
+  function showToast(msg) {
+    var el = document.getElementById('toastMsg');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toastMsg';
+      el.className = 'toast-msg';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(function () {
+      el.classList.remove('show');
+    }, 2400);
+  }
+
+  function legacyCopy(text, okMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(okMsg);
+    } catch (e) {
+      showToast(text);
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copyTextFallback(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(okMsg);
+      }).catch(function () {
+        legacyCopy(text, okMsg);
+      });
+    } else {
+      legacyCopy(text, okMsg);
+    }
+  }
+
+  var shareCardBtn = document.getElementById('shareCardBtn');
+  if (shareCardBtn) {
+    shareCardBtn.addEventListener('click', function () {
+      var shareUrl = 'https://woobang-card.github.io/';
+      if (navigator.share) {
+        navigator.share({
+          title: '우방공인중개사사무소',
+          text: '대표중개사 임선희 · 010-8923-8328',
+          url: shareUrl
+        }).catch(function (err) {
+          if (!err || err.name !== 'AbortError') {
+            copyTextFallback(shareUrl, '명함 주소가 복사되었어요!');
+          }
+        });
+      } else {
+        copyTextFallback(shareUrl, '명함 주소가 복사되었어요!');
+      }
+    });
+  }
+
 </script>
 </body>
 </html>
