@@ -609,6 +609,56 @@
     transform: translateX(-50%) translateY(0);
   }
 
+
+  .share-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 25, 23, 0.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 9998;
+    padding: 16px;
+  }
+  .share-modal-backdrop.open { display: flex; }
+  .share-modal {
+    width: 100%;
+    max-width: 440px;
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+    border: 1px solid var(--line);
+  }
+  .share-modal h4 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .share-modal p {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .share-url-box {
+    background: var(--card-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    word-break: break-all;
+    user-select: all;
+    -webkit-user-select: all;
+    margin-bottom: 12px;
+  }
+  .share-modal-actions {
+    display: grid;
+    gap: 8px;
+  }
+
 </style>
 </head>
 <body>
@@ -1029,6 +1079,21 @@
 
 </main>
 
+<div class="share-modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-label="명함 보내기">
+  <div class="share-modal">
+    <h4>우방공인중개사사무소 명함 보내기</h4>
+    <p>아래 주소를 복사하거나 문자로 바로 보내실 수 있어요.</p>
+    <div class="share-url-box">https://woobang-card.github.io/</div>
+    <div class="share-modal-actions">
+      <button type="button" class="btn btn-primary" id="modalCopyBtn" style="border-radius: 12px;">명함 주소 복사하기</button>
+      <a class="btn" href="sms:?body=%EC%9A%B0%EB%B0%A9%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C%20%EC%9E%84%EC%84%A0%ED%9D%AC%20%EB%8C%80%ED%91%9C%EC%A4%91%EA%B0%9C%EC%82%AC%20%EB%AA%85%ED%95%A8%EC%9E%85%EB%8B%88%EB%8B%A4.%0Ahttps://woobang-card.github.io/" style="border-radius: 12px;">문자로 명함 보내기</a>
+      <button type="button" class="btn" id="modalNativeShareBtn" style="border-radius: 12px;">카톡·다른 앱으로 공유하기</button>
+      <button type="button" class="btn" id="modalCloseBtn" style="border-radius: 12px;">닫기</button>
+    </div>
+  </div>
+</div>
+
+
 <script>
   var frontView = document.getElementById('view-front');
   var backView = document.getElementById('view-back');
@@ -1128,24 +1193,33 @@
     }
   }
 
+  var shareModal = document.getElementById('shareModal');
   var shareCardBtn = document.getElementById('shareCardBtn');
-  if (shareCardBtn) {
+  if (shareCardBtn && shareModal) {
     shareCardBtn.addEventListener('click', function () {
-      var shareUrl = 'https://woobang-card.github.io/';
-      if (navigator.share) {
+      shareModal.classList.add('open');
+    });
+    document.getElementById('modalCloseBtn').addEventListener('click', function () {
+      shareModal.classList.remove('open');
+    });
+    shareModal.addEventListener('click', function (e) {
+      if (e.target === shareModal) shareModal.classList.remove('open');
+    });
+    document.getElementById('modalCopyBtn').addEventListener('click', function () {
+      copyTextFallback('https://woobang-card.github.io/', '명함 주소가 복사되었어요!');
+    });
+    var nativeBtn = document.getElementById('modalNativeShareBtn');
+    if (!navigator.share) {
+      nativeBtn.style.display = 'none';
+    } else {
+      nativeBtn.addEventListener('click', function () {
         navigator.share({
           title: '우방공인중개사사무소',
           text: '대표중개사 임선희 · 010-8923-8328',
-          url: shareUrl
-        }).catch(function (err) {
-          if (!err || err.name !== 'AbortError') {
-            copyTextFallback(shareUrl, '명함 주소가 복사되었어요!');
-          }
-        });
-      } else {
-        copyTextFallback(shareUrl, '명함 주소가 복사되었어요!');
-      }
-    });
+          url: 'https://woobang-card.github.io/'
+        }).catch(function () {});
+      });
+    }
   }
 
 </script>
