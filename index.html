@@ -534,6 +534,55 @@
       padding-top: 32px;
     }
   }
+
+  .btn-consult {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 14px;
+    border-radius: 999px;
+    background: #5C150E;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(92, 21, 14, 0.24);
+  }
+  .btn-consult svg { width: 19px; height: 19px; flex-shrink: 0; }
+
+  .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .tile-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 76px;
+    padding: 12px 6px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(28, 25, 23, 0.04);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tile-btn:active { transform: scale(0.97); }
+  .tile-btn svg { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+
 </style>
 </head>
 <body>
@@ -566,6 +615,13 @@
     <line x1="19" y1="12" x2="5" y2="12"></line>
     <polyline points="12 19 5 12 12 5"></polyline>
   </symbol>
+  <symbol id="glyph-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="5" r="3"></circle>
+    <circle cx="6" cy="12" r="3"></circle>
+    <circle cx="18" cy="19" r="3"></circle>
+    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+  </symbol>
 </svg>
 <main class="wrap">
 
@@ -588,33 +644,45 @@
       </div>
 
       <div class="actions">
-        <button type="button" class="btn btn-primary" id="toMarketBtn">
+        <button type="button" class="btn btn-primary" id="toMarketBtn" style="border-radius: 999px;">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
           눌러서 오늘의 시세 보기
         </button>
-        <a class="btn" href="tel:01089238328">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
-          휴대폰 전화
-        </a>
-        <a class="btn" href="sms:01089238328">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-message"></use></svg>
-          문자하기
-        </a>
-        <a class="btn" href="tel:0314744447">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
-          사무실 전화
-        </a>
-        <button type="button" class="btn" id="saveVcfBtn">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
-          연락처 저장
-        </button>
-        <a class="btn" href="#location" style="grid-column: 1 / -1;">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
-          찾아오는 길
-        </a>
       </div>
     </div>
   </section>
+
+  <a class="btn-consult" href="tel:01089238328">
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+    전화 상담하기
+  </a>
+
+  <div class="tile-grid">
+    <a class="tile-btn" href="sms:01089238328">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-message"></use></svg>
+      <span>문자 보내기</span>
+    </a>
+    <a class="tile-btn" href="tel:0314744447">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+      <span>사무실 전화</span>
+    </a>
+    <button type="button" class="tile-btn" id="copyKakaoBtn">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg>
+      <span>카톡 ID 복사</span>
+    </button>
+    <a class="tile-btn" href="#location">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+      <span>찾아오는 길</span>
+    </a>
+    <button type="button" class="tile-btn" id="saveVcfBtn">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
+      <span>연락처 저장</span>
+    </button>
+    <button type="button" class="tile-btn" id="shareCardBtn">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>
+      <span>명함 보내기</span>
+    </button>
+  </div>
 
   <section class="section" aria-label="사무실 연락처">
     <div class="section-head">
